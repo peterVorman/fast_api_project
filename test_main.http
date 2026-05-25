@@ -1,0 +1,39 @@
+# Test loan application endpoints
+#
+# Requires the real infrastructure stack:
+#   docker compose up --build
+#
+# Processing is asynchronous. If GET returns 404 right after POST, repeat it
+# after the Kafka consumer has processed the application.
+
+POST http://127.0.0.1:8000/application
+Content-Type: application/json
+
+{
+  "applicant_id": "applicant-1",
+  "amount": 1000,
+  "term_months": 12
+}
+
+###
+
+GET http://127.0.0.1:8000/application/applicant-1
+Accept: application/json
+
+###
+
+POST http://127.0.0.1:8000/application
+Content-Type: application/json
+
+{
+  "applicant_id": "applicant-2",
+  "amount": 25000,
+  "term_months": 36
+}
+
+###
+
+GET http://127.0.0.1:8000/application/applicant-2
+Accept: application/json
+
+###

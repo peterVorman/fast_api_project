@@ -1,0 +1,1 @@
+"""FastAPI interface adapter package."""
